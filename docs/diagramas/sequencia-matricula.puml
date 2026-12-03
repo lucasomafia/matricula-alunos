@@ -1,0 +1,26 @@
+@startuml sequencia-matricula
+title Matricular-se em disciplina (UC09)
+actor Aluno
+participant "AreaAluno (React)" as Tela
+participant AreaAlunoController as Ctrl
+participant MatriculaService as Servico
+participant CurriculoService
+participant Curriculo
+participant OfertaDisciplina as Oferta
+participant MatriculaRepository as Repo
+participant SistemaCobranca as Cobranca
+
+Aluno -> Tela : clica "Obrigatória" / "Optativa"
+Tela -> Ctrl : POST /api/aluno/matriculas (JWT)
+Ctrl -> Servico : matricular(alunoId, disciplinaId, tipo)
+Servico -> CurriculoService : buscarComMatriculasAbertas()
+Servico -> Curriculo : periodoAberto(hoje)
+Servico -> Curriculo : buscarOferta(disciplinaId)
+Servico -> Repo : matrículas ativas do aluno
+Servico -> Servico : valida repetida e limite (4 obrigatórias / 2 optativas)
+Servico -> Oferta : registrarInscricao()
+note right of Oferta : 60 inscritos =>\nINSCRICOES_ENCERRADAS
+Servico -> Repo : save(matricula)
+Servico -> Cobranca : notificar(aluno, curriculo, matriculas)
+Ctrl --> Tela : 201 Created
+@enduml

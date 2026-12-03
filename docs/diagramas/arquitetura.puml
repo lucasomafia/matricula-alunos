@@ -1,0 +1,47 @@
+@startuml arquitetura
+title Sistema de Matrículas - Diagrama de Componentes (Arquitetura)
+
+actor "Aluno / Professor / Secretaria" as Usuario
+
+node "Navegador" {
+  component "Front-end\nReact + Vite" as Front {
+    [Login]
+    [Secretaria]
+    [AreaAluno]
+    [AreaProfessor]
+    [api.js]
+  }
+}
+
+node "Servidor (Spring Boot 4 / JDK 25)" {
+  component "security\nSegurancaConfig, GeradorToken" as Seguranca
+  component "controller\n(REST /api/**)" as Controller
+  component "service\n(regras de negócio)" as Servico
+  component "repository\n(Spring Data MongoDB)" as Repositorio
+  component "model\n(documentos)" as Modelo
+  interface "SistemaCobranca" as ICobranca
+  component "SistemaCobrancaService" as Cobranca
+}
+
+database "MongoDB Atlas" as Banco {
+  collections alunos
+  collections professores
+  collections secretarios
+  collections cursos
+  collections disciplinas
+  collections curriculos
+  collections matriculas
+  collections notificacoes_cobranca
+}
+
+Usuario --> Front
+[api.js] --> Seguranca : HTTP/JSON + JWT
+Seguranca --> Controller
+Controller --> Servico
+Servico --> Repositorio
+Servico ..> Modelo
+Repositorio --> Banco
+Servico --> ICobranca
+ICobranca <|.. Cobranca
+Cobranca --> Repositorio
+@enduml
