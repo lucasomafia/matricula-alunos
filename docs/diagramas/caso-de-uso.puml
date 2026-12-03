@@ -1,0 +1,51 @@
+@startuml caso-de-uso
+left to right direction
+skinparam packageStyle rectangle
+title Sistema de Matrículas - Diagrama de Casos de Uso
+
+actor "Usuário" as Usuario
+actor "Aluno" as Aluno
+actor "Professor" as Professor
+actor "Secretaria" as Secretaria
+actor "Sistema de Cobranças" as Cobranca <<sistema>>
+
+Aluno -|> Usuario
+Professor -|> Usuario
+Secretaria -|> Usuario
+
+rectangle "Sistema de Matrículas" {
+  usecase "UC01 - Efetuar login" as UC01
+  usecase "UC02 - Manter cursos" as UC02
+  usecase "UC03 - Manter disciplinas" as UC03
+  usecase "UC04 - Manter professores" as UC04
+  usecase "UC05 - Manter alunos" as UC05
+  usecase "UC06 - Gerar currículo do semestre" as UC06
+  usecase "UC07 - Abrir período de matrículas" as UC07
+  usecase "UC08 - Encerrar período de matrículas" as UC08
+  usecase "UC09 - Matricular-se em disciplina" as UC09
+  usecase "UC10 - Cancelar matrícula" as UC10
+  usecase "UC11 - Consultar minhas matrículas" as UC11
+  usecase "UC12 - Consultar alunos matriculados\nna disciplina" as UC12
+  usecase "UC13 - Notificar sistema de cobranças" as UC13
+  usecase "UC14 - Verificar vagas (máx. 60)" as UC14
+}
+
+Usuario --> UC01
+Secretaria --> UC02
+Secretaria --> UC03
+Secretaria --> UC04
+Secretaria --> UC05
+Secretaria --> UC06
+Secretaria --> UC07
+Secretaria --> UC08
+Aluno --> UC09
+Aluno --> UC10
+Aluno --> UC11
+Professor --> UC12
+
+UC09 ..> UC14 : <<include>>
+UC09 ..> UC13 : <<include>>
+UC10 ..> UC13 : <<include>>
+UC08 ..> UC13 : <<include>>
+UC13 --> Cobranca
+@enduml
