@@ -427,8 +427,6 @@ cd ..
 
 As coleções e índices são criados automaticamente na inicialização. Na primeira execução é criado o usuário da secretaria (`secretaria` / `secretaria123`, ou os valores de `SEED_SECRETARIA_*`).
 
-> Para desenvolvimento sem Atlas também é possível usar um MongoDB local: `docker run -d --name mongo -p 27017:27017 mongo:7` (é o valor padrão de `MONGODB_URI`).
-
 ---
 
 ### ⚡ Como Executar a Aplicação
