@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+table { border-collapse: collapse; margin: 10px 0; }
+th, td { border: 1px solid #999; padding: 4px 8px; text-align: left; }
+form { margin: 10px 0; }
+input, select, button { margin: 2px; }
+.erro { color: red; }
+.abas button { margin-right: 4px; }
