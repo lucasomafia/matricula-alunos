@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -37,6 +38,11 @@ public class TratadorDeErros {
     @ExceptionHandler(DuplicateKeyException.class)
     public ResponseEntity<Map<String, String>> duplicado(DuplicateKeyException erro) {
         return resposta(HttpStatus.CONFLICT, "Registro duplicado");
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<Map<String, String>> concorrencia(OptimisticLockingFailureException erro) {
+        return resposta(HttpStatus.CONFLICT, "Outra matrícula foi registrada ao mesmo tempo. Tente novamente");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

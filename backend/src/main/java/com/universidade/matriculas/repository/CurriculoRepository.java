@@ -13,4 +13,8 @@ public interface CurriculoRepository extends MongoRepository<Curriculo, String> 
     Optional<Curriculo> findFirstByStatus(StatusCurriculo status);
 
     List<Curriculo> findAllByOrderBySemestreDesc();
+
+    boolean existsByOfertasDisciplinaId(String disciplinaId);
+
+    boolean existsBySemestre(String semestre);
 }

@@ -18,7 +18,7 @@ public class Matricula {
     private LocalDateTime dataHora;
 
     public void cancelar() {
-        throw new UnsupportedOperationException("Não implementado");
+        status = StatusMatricula.CANCELADA;
     }
 
     public String getId() { return id; }

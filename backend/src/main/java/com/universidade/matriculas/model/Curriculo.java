@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Version;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -19,13 +20,15 @@ public class Curriculo {
     private PeriodoMatricula periodoMatricula;
     private StatusCurriculo status = StatusCurriculo.EM_PREPARACAO;
     private List<OfertaDisciplina> ofertas = new ArrayList<>();
+    @Version
+    private Long versao;
 
     public boolean periodoAberto(LocalDate hoje) {
-        throw new UnsupportedOperationException("Não implementado");
+        return status == StatusCurriculo.MATRICULAS_ABERTAS && periodoMatricula.contem(hoje);
     }
 
     public Optional<OfertaDisciplina> buscarOferta(String disciplinaId) {
-        throw new UnsupportedOperationException("Não implementado");
+        return ofertas.stream().filter(oferta -> oferta.getDisciplinaId().equals(disciplinaId)).findFirst();
     }
 
     public String getId() { return id; }
@@ -37,5 +40,7 @@ public class Curriculo {
     public StatusCurriculo getStatus() { return status; }
     public void setStatus(StatusCurriculo status) { this.status = status; }
     public List<OfertaDisciplina> getOfertas() { return ofertas; }
+    public Long getVersao() { return versao; }
+    public void setVersao(Long versao) { this.versao = versao; }
     public void setOfertas(List<OfertaDisciplina> ofertas) { this.ofertas = ofertas; }
 }

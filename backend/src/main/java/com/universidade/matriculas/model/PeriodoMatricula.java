@@ -15,7 +15,7 @@ public class PeriodoMatricula {
     }
 
     public boolean contem(LocalDate data) {
-        throw new UnsupportedOperationException("Não implementado");
+        return !data.isBefore(inicio) && !data.isAfter(fim);
     }
 
     public LocalDate getInicio() { return inicio; }

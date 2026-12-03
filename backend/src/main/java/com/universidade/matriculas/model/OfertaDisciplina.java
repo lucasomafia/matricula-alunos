@@ -1,5 +1,7 @@
 package com.universidade.matriculas.model;
 
+import com.universidade.matriculas.exception.RegraNegocioException;
+
 public class OfertaDisciplina {
 
     public static final int MIN_ALUNOS = 3;
@@ -16,19 +18,30 @@ public class OfertaDisciplina {
     }
 
     public boolean temVaga() {
-        throw new UnsupportedOperationException("Não implementado");
+        return status == StatusOferta.ABERTA && inscritos < MAX_ALUNOS;
     }
 
     public void registrarInscricao() {
-        throw new UnsupportedOperationException("Não implementado");
+        if (!temVaga()) {
+            throw new RegraNegocioException("Inscrições encerradas: a disciplina atingiu o máximo de " + MAX_ALUNOS + " alunos");
+        }
+        inscritos++;
+        if (inscritos >= MAX_ALUNOS) {
+            status = StatusOferta.INSCRICOES_ENCERRADAS;
+        }
     }
 
     public void registrarCancelamento() {
-        throw new UnsupportedOperationException("Não implementado");
+        if (inscritos > 0) {
+            inscritos--;
+        }
+        if (status == StatusOferta.INSCRICOES_ENCERRADAS && inscritos < MAX_ALUNOS) {
+            status = StatusOferta.ABERTA;
+        }
     }
 
     public void encerrarPeriodo() {
-        throw new UnsupportedOperationException("Não implementado");
+        status = inscritos >= MIN_ALUNOS ? StatusOferta.ATIVA : StatusOferta.CANCELADA;
     }
 
     public String getDisciplinaId() { return disciplinaId; }
