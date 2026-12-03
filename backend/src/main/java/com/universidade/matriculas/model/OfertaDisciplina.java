@@ -1,6 +1,5 @@
 package com.universidade.matriculas.model;
 
-/** Disciplina oferecida em um currículo (semestre). */
 public class OfertaDisciplina {
 
     public static final int MIN_ALUNOS = 3;

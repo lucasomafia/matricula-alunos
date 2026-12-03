@@ -5,7 +5,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document("alunos")
 public class Aluno extends Usuario {
 
-    /** Número de matrícula (RA) do aluno. */
     private String matricula;
     private String cursoId;
 

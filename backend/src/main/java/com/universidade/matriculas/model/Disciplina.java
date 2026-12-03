@@ -13,7 +13,6 @@ public class Disciplina {
     private String codigo;
     private String nome;
     private int creditos;
-    /** Valor cobrado do aluno no semestre. */
     private double valor;
     private String cursoId;
     private String professorId;

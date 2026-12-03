@@ -10,7 +10,6 @@ public abstract class Usuario {
     private String nome;
     @Indexed(unique = true)
     private String login;
-    /** Hash BCrypt da senha. */
     private String senha;
 
     public abstract Perfil getPerfil();

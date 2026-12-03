@@ -9,7 +9,6 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-/** Currículo gerado pela secretaria para um semestre. */
 @Document("curriculos")
 public class Curriculo {
 

@@ -7,7 +7,6 @@ import java.util.List;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-/** Notificação enviada ao sistema de cobranças após a inscrição do aluno no semestre. */
 @Document("notificacoes_cobranca")
 public class NotificacaoCobranca {
 
