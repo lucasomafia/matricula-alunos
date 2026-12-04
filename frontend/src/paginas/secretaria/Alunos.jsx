@@ -58,7 +58,7 @@ export default function Alunos() {
         Login: <input {...campo('login')} required />
         Senha: <input type="password" {...campo('senha')} required={!form.id} placeholder={form.id ? 'manter atual' : ''} />
         <button type="submit">{form.id ? 'Salvar alteração' : 'Cadastrar'}</button>
-        {form.id && <button type="button" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
+        {form.id && <button type="button" className="secundario" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
       </form>
       {erro && <p className="erro">{erro}</p>}
       <table>
@@ -71,8 +71,8 @@ export default function Alunos() {
               <td>{a.login}</td>
               <td>{nomeCurso(a.cursoId)}</td>
               <td>
-                <button onClick={() => setForm({ ...a, senha: '' })}>Editar</button>
-                <button onClick={() => excluir(a.id)}>Excluir</button>
+                <button className="secundario" onClick={() => setForm({ ...a, senha: '' })}>Editar</button>
+                <button className="perigo" onClick={() => excluir(a.id)}>Excluir</button>
               </td>
             </tr>
           ))}

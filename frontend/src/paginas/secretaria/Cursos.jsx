@@ -45,7 +45,7 @@ export default function Cursos() {
         Nome: <input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} required />
         Créditos: <input type="number" value={form.creditos} onChange={(e) => setForm({ ...form, creditos: e.target.value })} required />
         <button type="submit">{form.id ? 'Salvar alteração' : 'Cadastrar'}</button>
-        {form.id && <button type="button" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
+        {form.id && <button type="button" className="secundario" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
       </form>
       {erro && <p className="erro">{erro}</p>}
       <table>
@@ -56,8 +56,8 @@ export default function Cursos() {
               <td>{curso.nome}</td>
               <td>{curso.creditos}</td>
               <td>
-                <button onClick={() => setForm(curso)}>Editar</button>
-                <button onClick={() => excluir(curso.id)}>Excluir</button>
+                <button className="secundario" onClick={() => setForm(curso)}>Editar</button>
+                <button className="perigo" onClick={() => excluir(curso.id)}>Excluir</button>
               </td>
             </tr>
           ))}

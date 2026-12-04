@@ -22,14 +22,19 @@ export default function App() {
 
   return (
     <div>
-      <h1>Sistema de Matrículas</h1>
-      <p>
-        {sessao.nome} ({sessao.perfil}) <button onClick={sair}>Sair</button>
-      </p>
-      <hr />
-      {sessao.perfil === 'SECRETARIA' && <Secretaria />}
-      {sessao.perfil === 'ALUNO' && <AreaAluno />}
-      {sessao.perfil === 'PROFESSOR' && <AreaProfessor />}
+      <header className="topo">
+        <h1>Sistema de Matrículas</h1>
+        <div className="usuario">
+          <span>{sessao.nome}</span>
+          <small>{sessao.perfil}</small>
+          <button onClick={sair}>Sair</button>
+        </div>
+      </header>
+      <main className="conteudo">
+        {sessao.perfil === 'SECRETARIA' && <Secretaria />}
+        {sessao.perfil === 'ALUNO' && <AreaAluno />}
+        {sessao.perfil === 'PROFESSOR' && <AreaProfessor />}
+      </main>
     </div>
   )
 }

@@ -63,10 +63,10 @@ export default function AreaAluno() {
         {curriculos.map((c) => <option key={c.id} value={c.id}>{c.semestre} ({c.status})</option>)}
       </select>
       {curriculo && (
-        <p>Período de matrículas: {curriculo.periodoMatricula.inicio} a {curriculo.periodoMatricula.fim}</p>
+        <p className="info">Período de matrículas: {curriculo.periodoMatricula.inicio} a {curriculo.periodoMatricula.fim}</p>
       )}
       {erro && <p className="erro">{erro}</p>}
-      {mensagem && <p>{mensagem}</p>}
+      {mensagem && <p className="sucesso">{mensagem}</p>}
 
       <h2>Minhas matrículas</h2>
       <p>Obrigatórias: {quantidade('OBRIGATORIA')} / 4 — Optativas: {quantidade('OPTATIVA')} / 2</p>
@@ -78,7 +78,7 @@ export default function AreaAluno() {
               <td>{disciplina(m.disciplinaId).nome}</td>
               <td>{m.tipo}</td>
               <td>R$ {disciplina(m.disciplinaId).valor.toFixed(2)}</td>
-              <td>{periodoAberto && <button onClick={() => cancelar(m.id)}>Cancelar</button>}</td>
+              <td>{periodoAberto && <button className="perigo" onClick={() => cancelar(m.id)}>Cancelar</button>}</td>
             </tr>
           ))}
         </tbody>
@@ -100,13 +100,13 @@ export default function AreaAluno() {
                 <td>{d.creditos}</td>
                 <td>R$ {d.valor.toFixed(2)}</td>
                 <td>{o.inscritos} / 60</td>
-                <td>{o.status}</td>
+                <td><span className={'selo selo-' + o.status}>{o.status}</span></td>
                 <td>
-                  {jaMatriculado && 'Matriculado'}
+                  {jaMatriculado && <span className="selo selo-ATIVA">Matriculado</span>}
                   {podeMatricular && (
                     <>
                       <button onClick={() => matricular(o.disciplinaId, 'OBRIGATORIA')}>Obrigatória</button>
-                      <button onClick={() => matricular(o.disciplinaId, 'OPTATIVA')}>Optativa</button>
+                      <button className="secundario" onClick={() => matricular(o.disciplinaId, 'OPTATIVA')}>Optativa</button>
                     </>
                   )}
                 </td>

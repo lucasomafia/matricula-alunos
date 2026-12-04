@@ -1,7 +1,262 @@
-body { font-family: Arial, sans-serif; margin: 20px; }
-table { border-collapse: collapse; margin: 10px 0; }
-th, td { border: 1px solid #999; padding: 4px 8px; text-align: left; }
-form { margin: 10px 0; }
-input, select, button { margin: 2px; }
-.erro { color: red; }
-.abas button { margin-right: 4px; }
+:root {
+  --fundo: #f3f5f9;
+  --cartao: #ffffff;
+  --texto: #1f2937;
+  --suave: #6b7280;
+  --borda: #e2e6ee;
+  --primaria: #1e4fa3;
+  --primaria-escura: #163b7a;
+  --perigo: #c0392b;
+  --sucesso: #1e7e4a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+h1, h2, h3 { margin: 0; }
+
+h2 {
+  font-size: 18px;
+  margin: 28px 0 12px;
+}
+
+h2:first-child { margin-top: 0; }
+
+h3 {
+  font-size: 16px;
+  margin: 20px 0 8px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: var(--primaria);
+  color: #fff;
+}
+
+.topo h1 { font-size: 20px; }
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.usuario small {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.topo button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.topo button:hover { background: rgba(255, 255, 255, 0.15); }
+
+.conteudo {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 24px 28px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas button {
+  background: transparent;
+  color: var(--suave);
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 10px 14px;
+}
+
+.abas button:hover { background: var(--fundo); color: var(--texto); }
+
+.abas button.ativa {
+  color: var(--primaria);
+  border-bottom-color: var(--primaria);
+  font-weight: 600;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 12px 0;
+  padding: 16px;
+  background: var(--fundo);
+  border-radius: 8px;
+}
+
+form p, form > div { width: 100%; margin: 0; }
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input, select {
+  padding: 7px 10px;
+  border: 1px solid #cbd2dd;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 3px rgba(30, 79, 163, 0.15);
+}
+
+input[type='checkbox'] { padding: 0; }
+
+button {
+  padding: 7px 14px;
+  margin: 2px;
+  border: 1px solid var(--primaria);
+  border-radius: 6px;
+  background: var(--primaria);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--primaria-escura); }
+
+button.secundario {
+  background: #fff;
+  color: var(--primaria);
+}
+
+button.secundario:hover { background: #eef3fb; }
+
+button.perigo {
+  background: #fff;
+  color: var(--perigo);
+  border-color: var(--perigo);
+}
+
+button.perigo:hover { background: #fdecea; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 16px;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--suave);
+  background: var(--fundo);
+}
+
+tbody tr:hover { background: #f8fafc; }
+
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eef0f4;
+  color: var(--suave);
+}
+
+.selo-ABERTA, .selo-MATRICULAS_ABERTAS { background: #e3f1ff; color: var(--primaria); }
+.selo-ATIVA { background: #e3f6ec; color: var(--sucesso); }
+.selo-CANCELADA { background: #fdecea; color: var(--perigo); }
+.selo-INSCRICOES_ENCERRADAS, .selo-MATRICULAS_ENCERRADAS { background: #fff4e0; color: #9a5b00; }
+
+.erro, .sucesso {
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.erro { background: #fdecea; color: var(--perigo); }
+.sucesso { background: #e3f6ec; color: var(--sucesso); }
+
+.info { color: var(--suave); }
+
+.pagina-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primaria), #3a78d8);
+}
+
+.cartao-login {
+  width: 340px;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cartao-login h1 { font-size: 22px; color: var(--primaria); }
+
+.cartao-login p { margin: 6px 0 20px; color: var(--suave); }
+
+.cartao-login form {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  background: none;
+}
+
+.cartao-login label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.cartao-login button { margin: 8px 0 0; padding: 10px; }
+
+button, .selo, .usuario span { white-space: nowrap; }
+
+.topo { gap: 12px; flex-wrap: wrap; }
+
+.conteudo { overflow-x: auto; }
+
+@media (max-width: 900px) {
+  .topo { padding: 12px 16px; }
+  .conteudo { margin: 12px; padding: 16px; }
+  th, td { padding: 8px; }
+}

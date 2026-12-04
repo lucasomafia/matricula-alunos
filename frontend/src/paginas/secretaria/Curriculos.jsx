@@ -71,7 +71,7 @@ export default function Curriculos() {
           </div>
         ))}
         <button type="submit">{form.id ? 'Salvar alteração' : 'Gerar currículo'}</button>
-        {form.id && <button type="button" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
+        {form.id && <button type="button" className="secundario" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
       </form>
       {erro && <p className="erro">{erro}</p>}
 
@@ -79,16 +79,17 @@ export default function Curriculos() {
       {curriculos.map((c) => (
         <div key={c.id}>
           <h3>
-            {c.semestre} - {c.status} (matrículas de {c.periodoMatricula.inicio} a {c.periodoMatricula.fim})
+            {c.semestre} <span className={'selo selo-' + c.status}>{c.status}</span>{' '}
+            <span className="info">matrículas de {c.periodoMatricula.inicio} a {c.periodoMatricula.fim}</span>
           </h3>
           {c.status === 'EM_PREPARACAO' && (
             <>
-              <button onClick={() => editar(c)}>Editar</button>
+              <button className="secundario" onClick={() => editar(c)}>Editar</button>
               <button onClick={() => executar(() => api('POST', `/curriculos/${c.id}/abrir`))}>Abrir período de matrículas</button>
             </>
           )}
           {c.status === 'MATRICULAS_ABERTAS' && (
-            <button onClick={() => executar(() => api('POST', `/curriculos/${c.id}/encerrar`))}>Encerrar período de matrículas</button>
+            <button className="perigo" onClick={() => executar(() => api('POST', `/curriculos/${c.id}/encerrar`))}>Encerrar período de matrículas</button>
           )}
           <table>
             <thead><tr><th>Disciplina</th><th>Inscritos</th><th>Situação</th></tr></thead>
@@ -97,7 +98,7 @@ export default function Curriculos() {
                 <tr key={o.disciplinaId}>
                   <td>{nomeDisciplina(o.disciplinaId)}</td>
                   <td>{o.inscritos} / 60</td>
-                  <td>{o.status}</td>
+                  <td><span className={'selo selo-' + o.status}>{o.status}</span></td>
                 </tr>
               ))}
             </tbody>

@@ -67,7 +67,7 @@ export default function Disciplinas() {
           {professores.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
         </select>
         <button type="submit">{form.id ? 'Salvar alteração' : 'Cadastrar'}</button>
-        {form.id && <button type="button" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
+        {form.id && <button type="button" className="secundario" onClick={() => setForm(VAZIO)}>Cancelar edição</button>}
       </form>
       {erro && <p className="erro">{erro}</p>}
       <table>
@@ -82,8 +82,8 @@ export default function Disciplinas() {
               <td>{nomeCurso(d.cursoId)}</td>
               <td>{nomeProfessor(d.professorId)}</td>
               <td>
-                <button onClick={() => setForm(d)}>Editar</button>
-                <button onClick={() => excluir(d.id)}>Excluir</button>
+                <button className="secundario" onClick={() => setForm(d)}>Editar</button>
+                <button className="perigo" onClick={() => excluir(d.id)}>Excluir</button>
               </td>
             </tr>
           ))}

@@ -44,8 +44,8 @@ export default function AreaProfessor() {
               <td>{d.codigo}</td>
               <td>{d.nome}</td>
               <td>{oferta(d.id) ? oferta(d.id).inscritos : '-'}</td>
-              <td>{oferta(d.id) ? oferta(d.id).status : 'Não oferecida neste semestre'}</td>
-              <td><button onClick={() => setSelecionada(d)}>Ver alunos</button></td>
+              <td>{oferta(d.id) ? <span className={'selo selo-' + oferta(d.id).status}>{oferta(d.id).status}</span> : 'Não oferecida neste semestre'}</td>
+              <td><button className="secundario" onClick={() => setSelecionada(d)}>Ver alunos</button></td>
             </tr>
           ))}
         </tbody>

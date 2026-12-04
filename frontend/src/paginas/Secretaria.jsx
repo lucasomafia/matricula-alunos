@@ -22,7 +22,7 @@ export default function Secretaria() {
     <div>
       <div className="abas">
         {Object.keys(ABAS).map((nome) => (
-          <button key={nome} onClick={() => setAba(nome)} disabled={nome === aba}>
+          <button key={nome} onClick={() => setAba(nome)} className={nome === aba ? 'ativa' : ''}>
             {nome}
           </button>
         ))}
